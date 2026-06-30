@@ -9,5 +9,7 @@ string(REGEX REPLACE "^#define SQLITE_VERSION +\"([0-9.]+)\"" "\\1"
 add_library(sqlite_slim STATIC sqlite3.c)
 target_include_directories(sqlite_slim PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 set_target_properties(sqlite_slim PROPERTIES C_STANDARD 11)
+# GDAL requires column-metadata support to build its SQLite-backed drivers.
+target_compile_definitions(sqlite_slim PUBLIC SQLITE_ENABLE_COLUMN_METADATA)
 
 message(STATUS "sqlite_slim: SQLite ${SQLITE_VERSION_STRING}")
